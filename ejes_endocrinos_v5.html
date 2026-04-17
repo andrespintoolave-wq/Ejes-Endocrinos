@@ -1,0 +1,358 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f8f7f4;font-family:sans-serif}
+.page{padding:16px 12px 32px}
+.search-bar{width:100%;padding:9px 14px;font-size:13px;border:1.5px solid #d3d1c7;border-radius:10px;background:#fff;color:#1a1a1a;margin-bottom:12px;outline:none}
+.search-bar:focus{border-color:#7F77DD}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chip{font-size:11.5px;padding:5px 13px;border-radius:20px;border:1.5px solid #d3d1c7;cursor:pointer;background:#fff;color:#5f5e5a;transition:all .15s;font-family:inherit}
+.chip.active{background:#EEEDFE;color:#3C3489;border-color:#7F77DD;font-weight:500}
+.group-block{margin-bottom:10px}
+.group-sep{display:flex;align-items:center;gap:10px;margin-bottom:8px;margin-top:4px}
+.group-line{flex:1;height:1.5px}
+.group-label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:3px 12px;border-radius:20px}
+.group-desc{font-size:10.5px;text-align:center;margin-bottom:12px}
+.hr-block{border:none;border-top:2px solid #d3d1c7;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.card{border-radius:12px;border:1.5px solid #e0ddd8;background:#fff;cursor:pointer;transition:box-shadow .2s,border-color .2s;overflow:hidden}
+.card:hover{border-color:#b4b2a9;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.card.open{border-color:#b4b2a9;box-shadow:0 2px 16px rgba(0,0,0,.09)}
+.card-header{padding:13px 14px 11px;display:flex;align-items:flex-start;gap:10px}
+.color-bar{width:4px;border-radius:4px;align-self:stretch;min-height:36px;flex-shrink:0}
+.card-title{font-size:13px;font-weight:600;color:#1a1a1a;line-height:1.35}
+.card-sub{font-size:11px;color:#888780;margin-top:2px}
+.chevron{margin-left:auto;font-size:14px;color:#b4b2a9;transition:transform .25s;flex-shrink:0;padding-top:1px}
+.card.open .chevron{transform:rotate(180deg)}
+.card-body{display:none;border-top:1.5px solid #eeecea}
+.card.open .card-body{display:block}
+.section{padding:12px 14px 11px;border-bottom:1px solid #f0ede8}
+.section:last-child{border-bottom:none}
+.sec-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;padding:2px 8px;border-radius:6px;display:inline-block}
+.cascade{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.pill{font-size:11.5px;padding:3px 10px;border-radius:10px;font-weight:500;white-space:nowrap}
+.arr{font-size:13px;color:#b4b2a9}
+.fisio-text{font-size:12px;line-height:1.7;color:#2d2d2a;margin-top:8px}
+.fisio-text b{color:#1a1a1a}
+.enf-list{display:flex;flex-direction:column;gap:7px}
+.enf-item{border-radius:9px;padding:8px 10px;border:1px solid #F5C4B3;background:#FEF6F4}
+.enf-name{font-size:12px;font-weight:600;color:#712B13;margin-bottom:3px}
+.enf-desc{font-size:11.5px;color:#5a2510;line-height:1.55}
+.enf-niveles{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.nivel-tag{font-size:10.5px;padding:2px 8px;border-radius:8px;font-weight:500}
+.nivel-up{background:#FAEEDA;color:#7A3D00;border:1px solid #F0C070}
+.nivel-dn{background:#E6F1FB;color:#0C447C;border:1px solid #B5D4F4}
+.cells-list{display:flex;flex-wrap:wrap;gap:4px}
+.cell-tag{font-size:11px;padding:3px 8px;border-radius:8px;background:#F5FDF9;color:#085041;border:1px solid #9FE1CB}
+.reg-text{font-size:12px;line-height:1.65;color:#3d3d3a}
+.vals-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.val-box{border-radius:8px;padding:7px 9px;background:#fff;border:1px solid #B5D4F4}
+.val-name{font-size:10px;font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em;color:#185FA5}
+.val-num{font-size:12px;font-weight:500;color:#0C447C}
+.siglas-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sigla-item{display:flex;align-items:baseline;gap:6px;padding:5px 8px;border-radius:8px;background:#FFFDF5;border:1px solid #F5E4B0}
+.sigla-key{font-size:11px;font-weight:700;color:#7A4F00;white-space:nowrap;flex-shrink:0}
+.sigla-val{font-size:11px;color:#5a4010;line-height:1.35}
+.empty{text-align:center;padding:40px;color:#888780;font-size:13px;grid-column:1/-1}
+.g-hipo .group-line{background:#AFA9EC}.g-hipo .group-label{background:#EEEDFE;color:#3C3489}.g-hipo .group-desc{color:#7F77DD}
+.g-neuro .group-line{background:#5DCAA5}.g-neuro .group-label{background:#E1F5EE;color:#085041}.g-neuro .group-desc{color:#1D9E75}
+.g-peri .group-line{background:#EF9F27}.g-peri .group-label{background:#FAEEDA;color:#633806}.g-peri .group-desc{color:#BA7517}
+.bar-purple{background:#7F77DD}.bar-teal{background:#1D9E75}.bar-blue{background:#378ADD}
+.bar-amber{background:#BA7517}.bar-coral{background:#D85A30}.bar-green{background:#639922}
+.bar-pink{background:#D4537E}.bar-gray{background:#888780}
+.p-purple{background:#EEEDFE;color:#3C3489}.p-teal{background:#E1F5EE;color:#085041}
+.p-blue{background:#E6F1FB;color:#0C447C}.p-amber{background:#FAEEDA;color:#633806}
+.p-coral{background:#FAECE7;color:#712B13}.p-green{background:#EAF3DE;color:#27500A}
+.p-pink{background:#FBEAF0;color:#72243E}.p-gray{background:#F1EFE8;color:#444441}
+.s-cas{background:#F0EFFE}.s-cas .sec-title{background:#EEEDFE;color:#3C3489}
+.s-fis{background:#F4FBF8}.s-fis .sec-title{background:#D8F3E8;color:#0A5C3D}
+.s-enf{background:#FEF0EE}.s-enf .sec-title{background:#FAECE7;color:#712B13}
+.s-cel{background:#EFF9F5}.s-cel .sec-title{background:#E1F5EE;color:#085041}
+.s-reg{background:#FAFAF8}.s-reg .sec-title{background:#F1EFE8;color:#444441}
+.s-val{background:#EFF4FE}.s-val .sec-title{background:#E6F1FB;color:#0C447C}
+.s-sig{background:#FFFBF0}.s-sig .sec-title{background:#FDF3D0;color:#7A4F00}
+</style>
+
+<div class="page">
+<input class="search-bar" id="search" placeholder="Buscar eje, hormona, enfermedad o sigla..." oninput="render()">
+<div class="filter-row" id="filters"></div>
+<div id="content"></div>
+</div>
+
+<script>
+const EJES=[
+{id:1,nombre:"HHT · Hipotálamo – Hipófisis – Tiroides",short:"Eje tiroideo",grupo:"Hipofisarios",color:"purple",funcion:"Regula el metabolismo basal",
+cascada:[{label:"TRH",c:"p-purple"},{label:"TSH",c:"p-blue"},{label:"T3 / T4",c:"p-teal"}],
+fisiologia:`El hipotálamo libera <b>TRH</b> de forma pulsátil hacia el sistema porta hipofisario. Esto estimula a las células tirotropas de la hipófisis anterior para que secreten <b>TSH</b>, que viaja por sangre hasta la tiroides y activa los receptores en las células foliculares.<br><br>
+La tiroides capta yodo del plasma, lo organifica y lo incorpora a la <b>tiroglobulina</b> para sintetizar <b>T4 (tiroxina)</b> y <b>T3 (triyodotironina)</b>. T4 es la forma de depósito, y en tejidos periféricos (hígado, músculo, cerebro) se convierte en la forma activa <b>T3</b> por acción de desyodasas.<br><br>
+Las hormonas tiroideas actúan en casi todas las células del cuerpo: regulan la <b>tasa metabólica basal</b>, el consumo de O₂, la termogénesis, la síntesis de proteínas, el crecimiento y el desarrollo del sistema nervioso central en la etapa fetal y neonatal. También modulan la sensibilidad adrenérgica del corazón.`,
+enfermedades:[
+{n:"Hipotiroidismo",desc:"Déficit de T3/T4. El metabolismo se enlentece: fatiga, intolerancia al frío, bradicardia, estreñimiento, mixedema, piel seca y aumento de peso.",niveles:[{t:"↑ TSH",tipo:"up"},{t:"↓ T4 libre",tipo:"dn"}]},
+{n:"Hipertiroidismo",desc:"Exceso de T3/T4. Metabolismo acelerado: taquicardia, pérdida de peso, temblor, sudoración, intolerancia al calor, diarrea y ansiedad.",niveles:[{t:"↓ TSH",tipo:"dn"},{t:"↑ T4 / T3",tipo:"up"}]},
+{n:"Enfermedad de Graves",desc:"Causa más común de hipertiroidismo. Anticuerpos TRAb estimulan el receptor de TSH de forma crónica. Puede asociar exoftalmos y mixedema pretibial.",niveles:[{t:"↓ TSH",tipo:"dn"},{t:"↑ T4 libre",tipo:"up"},{t:"↑ TRAb",tipo:"up"}]},
+{n:"Tiroiditis de Hashimoto",desc:"Causa más común de hipotiroidismo. Destrucción autoinmune de la tiroides por anticuerpos anti-TPO y anti-tiroglobulina.",niveles:[{t:"↑ TSH",tipo:"up"},{t:"↓ T4 libre",tipo:"dn"},{t:"↑ Anti-TPO",tipo:"up"}]},
+{n:"Bocio",desc:"Aumento de tamaño de la tiroides, generalmente por déficit de yodo o estímulo crónico de TSH. Puede ser eutiroideo, hipotiroideo o hipertiroideo.",niveles:[{t:"↑ TSH (bocio simple)",tipo:"up"}]},
+{n:"Hipotiroidismo central",desc:"Deficiencia de TRH o TSH (hipotálamo/hipófisis). La tiroides es normal pero no recibe estímulo adecuado.",niveles:[{t:"↓ TSH",tipo:"dn"},{t:"↓ T4 libre",tipo:"dn"}]}
+],
+celulas:["Neuronas parvocelulares (hipotálamo)","Tirotropas (hipófisis)","Células foliculares (tiroides)","Células C parafoliculares"],
+regulacion:"Retroalimentación negativa de T3/T4 sobre hipotálamo e hipófisis. La T3 inhibe directamente la secreción de TRH y TSH. Ritmo circadiano con pico nocturno de TSH. El frío estimula TRH. La somatostatina y la dopamina inhiben TSH.",
+valores:[{n:"TSH",v:"0.4–4.0 mUI/L"},{n:"T4 libre",v:"0.8–1.8 ng/dL"},{n:"T3 libre",v:"2.3–4.2 pg/mL"},{n:"T4 total",v:"5–12 μg/dL"}],
+siglas:[{k:"TRH",v:"Hormona liberadora de tirotropina"},{k:"TSH",v:"Hormona estimulante de la tiroides"},{k:"T3",v:"Triyodotironina (forma activa)"},{k:"T4",v:"Tiroxina (forma de depósito)"},{k:"TPO",v:"Tiroperoxidasa (enzima de síntesis)"},{k:"TRAb",v:"Anticuerpos contra receptor de TSH"}]},
+
+{id:2,nombre:"HHS · Hipotálamo – Hipófisis – Suprarrenal",short:"Eje del estrés",grupo:"Hipofisarios",color:"amber",funcion:"Respuesta al estrés y metabolismo",
+cascada:[{label:"CRH",c:"p-coral"},{label:"ACTH",c:"p-amber"},{label:"Cortisol",c:"p-teal"}],
+fisiologia:`Ante un estímulo estresante (físico o psicológico), el hipotálamo libera <b>CRH</b> al sistema porta, que estimula a las células corticotropas de la hipófisis para secretar <b>ACTH</b>. La ACTH actúa sobre la <b>corteza suprarrenal</b>, especialmente en la zona fasciculada, donde activa la síntesis de <b>cortisol</b>.<br><br>
+El cortisol es un glucocorticoide con efectos amplios: promueve la <b>gluconeogénesis</b> hepática, inhibe la captación periférica de glucosa, moviliza lípidos y proteínas, tiene potente efecto <b>antiinflamatorio e inmunosupresor</b>, y actúa sobre el SNC modulando el estado de alerta y la memoria. También es esencial para mantener la presión arterial (sensibiliza a las catecolaminas).<br><br>
+Tiene un marcado <b>ritmo circadiano</b>: su pico máximo ocurre entre las 6–8 am y cae a niveles mínimos en la medianoche.`,
+enfermedades:[
+{n:"Síndrome de Cushing",desc:"Exceso crónico de cortisol. Se manifiesta con obesidad central, cara de luna llena, estrías purpúreas, hipertensión, hiperglucemia, osteoporosis y debilidad muscular proximal.",niveles:[{t:"↑ Cortisol",tipo:"up"},{t:"↑ ACTH (si es central)",tipo:"up"},{t:"↓ ACTH (si es suprarrenal)",tipo:"dn"}]},
+{n:"Enfermedad de Addison",desc:"Insuficiencia suprarrenal primaria (destrucción autoinmune de la corteza). Debilidad, hipotensión, hiperpigmentación, hipoglucemia, hiponatremia e hiperpotasemia.",niveles:[{t:"↓ Cortisol",tipo:"dn"},{t:"↑ ACTH",tipo:"up"},{t:"↓ Na⁺",tipo:"dn"},{t:"↑ K⁺",tipo:"up"}]},
+{n:"Hiperplasia suprarrenal congénita",desc:"Déficit enzimático (más frecuente: 21-hidroxilasa) que bloquea la síntesis de cortisol, con acumulación de andrógenos suprarrenales. Causa virilización y crisis salpierde.",niveles:[{t:"↑ 17-OHP",tipo:"up"},{t:"↑ ACTH",tipo:"up"},{t:"↓ Cortisol",tipo:"dn"}]},
+{n:"Insuficiencia suprarrenal secundaria",desc:"Déficit de ACTH por patología hipofisaria (tumor, cirugía, isquemia). La corteza suprarrenal se atrofia. No hay hiperpigmentación.",niveles:[{t:"↓ ACTH",tipo:"dn"},{t:"↓ Cortisol",tipo:"dn"}]},
+{n:"ACTH ectópico",desc:"Tumores (ej. carcinoma pulmonar de células pequeñas) secretan ACTH de forma autónoma, produciendo síndrome de Cushing.",niveles:[{t:"↑↑ ACTH",tipo:"up"},{t:"↑↑ Cortisol",tipo:"up"}]}
+],
+celulas:["Neuronas parvocelulares NPV","Corticotropas (hipófisis)","Células zona fasciculada","Células zona glomerulosa (aldosterona)"],
+regulacion:"Retroalimentación negativa del cortisol sobre hipotálamo (↓ CRH) e hipófisis (↓ ACTH). El estrés activa el eje y supera la retroalimentación negativa. Ritmo circadiano con máximo matutino. El uso crónico de corticoides exógenos suprime el eje.",
+valores:[{n:"Cortisol am",v:"6–23 μg/dL"},{n:"Cortisol pm",v:"2–11 μg/dL"},{n:"ACTH (am)",v:"10–60 pg/mL"},{n:"Cortisol libre urinario",v:"<50 μg/24h"}],
+siglas:[{k:"CRH",v:"Hormona liberadora de corticotropina"},{k:"ACTH",v:"Hormona adrenocorticotropa"},{k:"HHS",v:"Eje hipotálamo–hipófisis–suprarrenal"},{k:"NPV",v:"Núcleo paraventricular"},{k:"17-OHP",v:"17-hidroxiprogesterona (marcador HSC)"}]},
+
+{id:3,nombre:"HHG · Hipotálamo – Hipófisis – Gónadas",short:"Eje reproductivo",grupo:"Hipofisarios",color:"pink",funcion:"Reproducción y caracteres sexuales secundarios",
+cascada:[{label:"GnRH",c:"p-purple"},{label:"LH / FSH",c:"p-blue"},{label:"Estrógenos · Testosterona",c:"p-pink"}],
+fisiologia:`El hipotálamo libera <b>GnRH</b> de forma <b>pulsátil</b> (imprescindible: la exposición continua inhibe el eje). Esto estimula a las gonadotropas hipofisarias para secretar <b>LH</b> y <b>FSH</b>.<br><br>
+En la <b>mujer</b>: FSH estimula el desarrollo folicular ovárico y la producción de estrógenos. LH provoca la ovulación y forma el cuerpo lúteo, que secreta progesterona. El ciclo menstrual depende de la secuencia coordinada de estas señales.<br><br>
+En el <b>hombre</b>: LH actúa sobre las células de Leydig para producir <b>testosterona</b>. FSH actúa sobre las células de Sertoli para sostener la <b>espermatogénesis</b>.<br><br>
+Los esteroides gonadales controlan el desarrollo de los <b>caracteres sexuales secundarios</b>, la libido, la masa ósea y muscular, y la función cognitiva.`,
+enfermedades:[
+{n:"Síndrome de Ovario Poliquístico (SOP)",desc:"Exceso de andrógenos ováricos, anovulación crónica y ovarios poliquísticos. Causa más común de infertilidad femenina. Asocia resistencia a la insulina.",niveles:[{t:"↑ LH",tipo:"up"},{t:"LH/FSH > 2",tipo:"up"},{t:"↑ Andrógenos",tipo:"up"}]},
+{n:"Infertilidad",desc:"Puede ser por falla en cualquier nivel del eje. Anovulación, azoospermia u oligospermia. Requiere estudio hormonal completo.",niveles:[{t:"Variable según causa",tipo:"up"}]},
+{n:"Pubertad precoz central",desc:"Activación prematura del eje antes de los 8 años en niñas y 9 en niños. GnRH pulsátil comienza antes de tiempo.",niveles:[{t:"↑ LH / FSH",tipo:"up"},{t:"↑ Esteroides gonadales",tipo:"up"}]},
+{n:"Hipogonadismo hipogonadotrópico",desc:"Déficit de GnRH o gonadotropinas. Ausencia de pubertad, infertilidad. Puede ser congénito (Kallmann) o adquirido.",niveles:[{t:"↓ LH / FSH",tipo:"dn"},{t:"↓ Testosterona / Estradiol",tipo:"dn"}]},
+{n:"Síndrome de Kallmann",desc:"Hipogonadismo hipogonadotrópico + anosmia. Por migración anómala de neuronas GnRH desde la placa olfatoria.",niveles:[{t:"↓ GnRH",tipo:"dn"},{t:"↓ LH / FSH",tipo:"dn"}]}
+],
+celulas:["Neuronas kisspeptina (hipotálamo)","Gonadotropas (hipófisis)","Células de la granulosa y teca (ovario)","Células de Leydig y Sertoli (testículo)"],
+regulacion:"GnRH pulsátil es esencial. Estrógenos: retroalimentación negativa crónica y pico positivo preovulatorio. Progesterona: retroalimentación negativa en fase lútea. Inhibina (Sertoli/granulosa) inhibe FSH selectivamente. Activina la estimula.",
+valores:[{n:"LH ♀ folicular",v:"1–12 mUI/mL"},{n:"FSH ♀",v:"3–10 mUI/mL"},{n:"Estradiol",v:"20–150 pg/mL"},{n:"Testosterona ♂",v:"300–1000 ng/dL"}],
+siglas:[{k:"GnRH",v:"Hormona liberadora de gonadotropinas"},{k:"LH",v:"Hormona luteinizante"},{k:"FSH",v:"Hormona folículo estimulante"},{k:"SOP",v:"Síndrome de ovario poliquístico"},{k:"E2",v:"Estradiol (principal estrógeno femenino)"},{k:"P4",v:"Progesterona"}]},
+
+{id:4,nombre:"GH / IGF-1 · Eje somatotrópico",short:"Eje del crecimiento",grupo:"Hipofisarios",color:"green",funcion:"Crecimiento somático y anabolismo",
+cascada:[{label:"GHRH / Somatostatina",c:"p-green"},{label:"GH",c:"p-blue"},{label:"IGF-1",c:"p-teal"}],
+fisiologia:`El hipotálamo libera <b>GHRH</b> (estimulador) y <b>somatostatina</b> (inhibidor) en forma alterna para generar una secreción pulsátil de <b>GH</b> desde las somatotropas hipofisarias. La <b>grelina</b>, producida en el estómago, también potencia la liberación de GH.<br><br>
+La GH actúa directamente en tejidos (lipólisis, resistencia a insulina) e indirectamente al estimular la producción hepática de <b>IGF-1</b> (factor de crecimiento insulínico tipo 1). El IGF-1 es el principal mediador de los efectos de crecimiento: estimula la proliferación de condroblastos en las placas epifisarias, síntesis de proteínas y captación celular de aminoácidos.<br><br>
+La GH también promueve la <b>lipólisis</b>, la síntesis de proteínas musculares, el crecimiento de órganos internos y regula la homeostasis de la glucosa. Su secreción es máxima durante el <b>sueño profundo (fase III-IV NREM)</b>.`,
+enfermedades:[
+{n:"Acromegalia",desc:"Exceso de GH en adultos (epífisis cerradas) por adenoma hipofisario. Crecimiento acral (manos, pies, nariz, frente), prognatismo, visceromegalia, hipertensión y diabetes.",niveles:[{t:"↑ GH",tipo:"up"},{t:"↑ IGF-1",tipo:"up"},{t:"GH no suprime con glucosa",tipo:"up"}]},
+{n:"Gigantismo",desc:"Exceso de GH en niños antes del cierre epifisario. Estatura desproporcionadamente alta. Misma causa que acromegalia pero en edad pediátrica.",niveles:[{t:"↑ GH",tipo:"up"},{t:"↑ IGF-1",tipo:"up"}]},
+{n:"Déficit de GH / Talla baja",desc:"Insuficiente producción de GH. En niños: retraso del crecimiento, hipoglucemia. En adultos: disminución de masa muscular, aumento de grasa visceral, fatiga.",niveles:[{t:"↓ GH",tipo:"dn"},{t:"↓ IGF-1",tipo:"dn"}]},
+{n:"Síndrome de Laron",desc:"Resistencia periférica a la GH por mutación del receptor. GH elevada pero IGF-1 muy baja. Talla baja extrema a pesar de GH normal o alta.",niveles:[{t:"↑↑ GH",tipo:"up"},{t:"↓↓ IGF-1",tipo:"dn"}]},
+{n:"Craneofaringioma",desc:"Tumor benigno en región selar/supraselar que comprime hipófisis y/o hipotálamo. Puede causar déficit múltiple de hormonas hipofisarias, cefalea y alteraciones visuales.",niveles:[{t:"↓ GH, ↓ TSH, ↓ ACTH",tipo:"dn"}]}
+],
+celulas:["Neuronas GHRH / somatostatinoérgicas (hipotálamo)","Somatotropas (~50% de hipófisis anterior)","Hepatocitos (producen IGF-1)","Condroblastos / osteoblastos (diana)"],
+regulacion:"IGF-1 ejerce retroalimentación negativa sobre hipotálamo (↑ SS, ↓ GHRH) e hipófisis (↓ GH). La hiperglucemia inhibe GH. El sueño, ejercicio intenso e hipoglucemia la estimulan. Secreción pulsátil con máximo nocturno.",
+valores:[{n:"GH basal",v:"< 1 ng/mL"},{n:"GH pico (estímulo)",v:"> 10 ng/mL"},{n:"IGF-1 adulto",v:"115–307 ng/mL"},{n:"IGFBP-3",v:"2–5 mg/L"}],
+siglas:[{k:"GH",v:"Hormona del crecimiento (Growth Hormone)"},{k:"GHRH",v:"Hormona liberadora de GH"},{k:"IGF-1",v:"Factor de crecimiento similar a la insulina tipo 1"},{k:"SS",v:"Somatostatina (inhibe GH)"},{k:"IGFBP-3",v:"Proteína transportadora de IGF-1"},{k:"Grelina",v:"Hormona gástrica estimuladora de GH"}]},
+
+{id:5,nombre:"Prolactina · Eje lactogénico",short:"Eje de lactancia",grupo:"Hipofisarios",color:"pink",funcion:"Síntesis de leche materna",
+cascada:[{label:"Dopamina (inhibe)",c:"p-gray"},{label:"PRL",c:"p-pink"},{label:"Glándula mamaria",c:"p-teal"}],
+fisiologia:`A diferencia de otras hormonas hipofisarias, la prolactina está bajo un <b>control inhibitorio tónico</b> por parte de la <b>dopamina</b> hipotalámica (también llamada PIF, factor inhibidor de prolactina). Cuando la dopamina se interrumpe (succión, estrés, fármacos antidopaminérgicos), la PRL se eleva.<br><br>
+Durante el embarazo, los estrógenos placentarios estimulan la proliferación de las células alveolares mamarias y elevan la PRL. Tras el parto, la caída de estrógenos permite que la PRL actúe plenamente activando la <b>síntesis de caseína, lactoalbúmina y lactoferrina</b>.<br><br>
+Además de la lactancia, la PRL <b>inhibe el eje gonadal</b>: suprime la pulsatilidad de GnRH, explicando la <b>amenorrea de la lactancia</b>. También tiene efectos inmunomoduladores y sobre el comportamiento materno.`,
+enfermedades:[
+{n:"Prolactinoma",desc:"Adenoma hipofisario secretor de PRL. Causa más común de hiperprolactinemia patológica. Puede ser microprolactinoma (<10 mm) o macroprolactinoma (>10 mm). Tratamiento: agonistas dopaminérgicos.",niveles:[{t:"↑↑ PRL > 100–200 ng/mL",tipo:"up"}]},
+{n:"Hiperprolactinemia",desc:"PRL elevada por cualquier causa (tumor, fármacos, hipotiroidismo, embarazo). Provoca inhibición del eje gonadal.",niveles:[{t:"↑ PRL",tipo:"up"},{t:"↓ LH / FSH",tipo:"dn"}]},
+{n:"Galactorrea",desc:"Secreción inapropiada de leche fuera del periodo de lactancia, por exceso de PRL. Ocurre en mujeres y puede presentarse en hombres.",niveles:[{t:"↑ PRL",tipo:"up"}]},
+{n:"Amenorrea hiperprolactinémica",desc:"La PRL elevada inhibe la secreción pulsátil de GnRH → cae LH/FSH → no hay foliculogénesis ni ovulación → amenorrea e infertilidad.",niveles:[{t:"↑ PRL",tipo:"up"},{t:"↓ Estradiol",tipo:"dn"},{t:"↓ LH/FSH",tipo:"dn"}]},
+{n:"Síndrome de Sheehan",desc:"Necrosis isquémica de la hipófisis por hemorragia posparto masiva. Provoca panhipopituitarismo, incluyendo incapacidad para lactar (↓ PRL).",niveles:[{t:"↓ PRL y otras hormonas hipofisarias",tipo:"dn"}]}
+],
+celulas:["Neuronas dopaminérgicas tuberoinfundibulares (TIDA)","Lactotropas (hipófisis, ~15% de células)","Células epiteliales alveolares mamarias"],
+regulacion:"Dopamina ejerce inhibición tónica sobre lactotropas (receptor D2). La succión genera señales aferentes que inhiben dopamina. TRH, VIP y oxitocina estimulan PRL. Fármacos (antipsicóticos, metoclopramida) bloquean dopamina y elevan PRL.",
+valores:[{n:"PRL ♀",v:"3–25 ng/mL"},{n:"PRL ♂",v:"3–15 ng/mL"},{n:"PRL gestación",v:"hasta 300 ng/mL"},{n:"PRL lactancia",v:"50–300 ng/mL"}],
+siglas:[{k:"PRL",v:"Prolactina"},{k:"PIF",v:"Factor inhibidor de prolactina (= dopamina)"},{k:"TIDA",v:"Neuronas dopaminérgicas tuberoinfundibulares"},{k:"VIP",v:"Péptido intestinal vasoactivo (estimula PRL)"},{k:"D2",v:"Receptor dopaminérgico tipo 2"}]},
+
+{id:6,nombre:"ADH (Vasopresina) · Eje neurohipofisario",short:"Eje hídrico",grupo:"Neurohipofisarios",color:"blue",funcion:"Balance hídrico y osmolaridad plasmática",
+cascada:[{label:"ADH (hipotálamo)",c:"p-blue"},{label:"Neurohipófisis libera",c:"p-purple"},{label:"Acuaporinas-2 (riñón)",c:"p-teal"}],
+fisiologia:`La <b>ADH (vasopresina)</b> es sintetizada en los núcleos supraóptico (SON) y paraventricular (NPV) del hipotálamo como preprohormona, empaquetada en gránulos y transportada axonalmente hasta la <b>neurohipófisis</b>, donde se almacena y libera hacia la circulación.<br><br>
+Su principal estímulo de liberación es el <b>↑ osmolalidad plasmática</b> detectado por osmorreceptores hipotalámicos. También se libera ante <b>↓ volemia</b> (detectada por barorreceptores cardiopulmonares y carotídeos), dolor, náuseas y estrés.<br><br>
+En el riñón, la ADH actúa sobre el <b>receptor V2</b> en el túbulo colector renal, lo que activa la inserción de <b>acuaporinas-2 (AQP-2)</b> en la membrana luminal, aumentando la reabsorción de agua libre. El resultado es una orina concentrada y plasma diluido. Sobre vasos (receptor V1) produce vasoconstricción. Es esencial para el <b>balance hídrico y la presión arterial</b>.`,
+enfermedades:[
+{n:"Diabetes insípida central",desc:"Déficit de producción o liberación de ADH. El riñón no reabsorbe agua → poliuria de gran volumen (>3 L/día), orina muy diluida y polidipsia compensatoria.",niveles:[{t:"↓ ADH",tipo:"dn"},{t:"↑ Osmolalidad plasma",tipo:"up"},{t:"↓ Osmolalidad orina",tipo:"dn"}]},
+{n:"Diabetes insípida nefrogénica",desc:"El riñón no responde a la ADH (mutación receptor V2 o AQP-2). ADH normal o elevada pero sin efecto. Misma clínica que la central.",niveles:[{t:"↑ o normal ADH",tipo:"up"},{t:"↓ Osmolalidad orina",tipo:"dn"}]},
+{n:"SIADH",desc:"Secreción inadecuada de ADH: retención excesiva de agua libre → dilución del sodio → hiponatremia dilucional. Causas: tumores (pulmón), meningitis, fármacos.",niveles:[{t:"↑ ADH inapropiada",tipo:"up"},{t:"↓ Na⁺ sérico",tipo:"dn"},{t:"↑ Osmolalidad orina",tipo:"up"}]},
+{n:"Hiponatremia dilucional",desc:"Consecuencia del SIADH. Exceso de agua libre diluyendo el sodio. Síntomas: náuseas, confusión, convulsiones (si cae rápido).",niveles:[{t:"↓ Na⁺ < 135 mEq/L",tipo:"dn"}]}
+],
+celulas:["Neuronas magnocelulares SON/NPV","Terminaciones axonales en neurohipófisis","Células principales del túbulo colector (V2)","Células musculares lisas vasculares (V1)"],
+regulacion:"Osmorreceptores hipotalámicos responden a cambios de 1–2% en osmolalidad. Barorreceptores de alta y baja presión modulan la liberación. Alcohol etílico inhibe ADH (diuresis alcohólica). La cafeína tiene efecto diurético leve independiente.",
+valores:[{n:"ADH",v:"1–5 pg/mL"},{n:"Osmolalidad plasma",v:"275–295 mOsm/kg"},{n:"Osmolalidad orina",v:"50–1200 mOsm/kg"},{n:"Na⁺ sérico",v:"136–145 mEq/L"}],
+siglas:[{k:"ADH",v:"Hormona antidiurética"},{k:"AVP",v:"Arginina vasopresina (nombre alternativo)"},{k:"SIADH",v:"Síndrome de secreción inadecuada de ADH"},{k:"SON",v:"Núcleo supraóptico"},{k:"AQP-2",v:"Acuaporina-2 (canal de agua renal)"},{k:"V1 / V2",v:"Receptores vasopresina (vascular / renal)"}]},
+
+{id:7,nombre:"Oxitocina · Eje neurohipofisario",short:"Eje del parto y lactancia",grupo:"Neurohipofisarios",color:"coral",funcion:"Contracción uterina y eyección de leche",
+cascada:[{label:"Oxitocina (hipotálamo)",c:"p-coral"},{label:"Neurohipófisis libera",c:"p-pink"},{label:"Útero · mama",c:"p-teal"}],
+fisiologia:`La <b>oxitocina</b> es sintetizada en los mismos núcleos que la ADH (SON y NPV) pero en neuronas distintas. Se transporta axonalmente a la neurohipófisis para su liberación.<br><br>
+Su liberación está mediada por el <b>reflejo de Ferguson</b>: la distensión del cuello uterino durante el parto activa aferencias vagales que estimulan los núcleos hipotalámicos → más oxitocina → más contracciones → más distensión. Este es uno de los pocos ejemplos de <b>retroalimentación positiva</b> en fisiología, y se sostiene hasta el nacimiento.<br><br>
+En la lactancia, la succión del pezón activa el <b>reflejo de eyección de leche</b>: señales nerviosas aferentes inhiben dopamina y estimulan oxitocina → contracción de células mioepiteliales → expulsión de leche.<br><br>
+También tiene efectos en el <b>SNC</b>: modula el vínculo materno-neonatal, la confianza social y las conductas de apego. Se la conoce popularmente como "hormona del amor".`,
+enfermedades:[
+{n:"Distocia uterina",desc:"Falta de progresión del parto por contracciones uterinas insuficientes (hipotonía uterina). Puede requerir oxitocina exógena (Pitocin®) para estimular el trabajo de parto.",niveles:[{t:"↓ Oxitocina funcional",tipo:"dn"}]},
+{n:"Hemorragia posparto",desc:"Causa principal: atonía uterina tras el parto. El útero no se contrae adecuadamente. La oxitocina (y análogos) se usan como tratamiento de primera línea.",niveles:[{t:"↓ Respuesta a oxitocina",tipo:"dn"}]},
+{n:"Disfunción en eyección de leche",desc:"Fallo del reflejo de eyección por estrés, dolor o ansiedad (inhiben la liberación de oxitocina). La leche se produce pero no se expulsa eficientemente.",niveles:[{t:"↓ Oxitocina en reflejo de succión",tipo:"dn"}]},
+{n:"Uso farmacológico (Misoprostol / Pitocin)",desc:"La oxitocina sintética se usa para inducir o aumentar el trabajo de parto, y para prevenir y tratar la hemorragia posparto.",niveles:[{t:"Dosis controlada exógena",tipo:"up"}]}
+],
+celulas:["Neuronas magnocelulares oxitocinérgicas (SON/NPV)","Terminaciones axonales en neurohipófisis","Células miometriales (receptor OTR)","Células mioepiteliales mamarias"],
+regulacion:"Reflejo de Ferguson: retroalimentación positiva (único en fisiología). La succión activa el reflejo de eyección. El estrés y la adrenalina inhiben la liberación de oxitocina (vasocontricción mamaria). Los estrógenos aumentan los receptores OTR en el útero al final del embarazo.",
+valores:[{n:"Oxitocina basal",v:"1–5 pg/mL"},{n:"Durante parto",v:"50–200 pg/mL (picos)"},{n:"Lactancia (pico succión)",v:"5–25 pg/mL"}],
+siglas:[{k:"OXT / OT",v:"Oxitocina"},{k:"OTR",v:"Receptor de oxitocina"},{k:"SON / NPV",v:"Núcleos supraóptico y paraventricular"},{k:"PIF",v:"Factor inhibidor de prolactina"},{k:"Pitocin®",v:"Nombre comercial de oxitocina sintética"}]},
+
+{id:8,nombre:"RAAS · Renina – Angiotensina – Aldosterona",short:"Eje de presión arterial",grupo:"Periféricos",color:"teal",funcion:"Presión arterial y homeostasis del sodio",
+cascada:[{label:"Renina (riñón)",c:"p-teal"},{label:"Angiotensina I → II",c:"p-green"},{label:"Aldosterona",c:"p-amber"}],
+fisiologia:`Ante una caída de la <b>presión de perfusión renal</b>, del Na⁺ en el túbulo distal, o por activación simpática (receptor β1), las <b>células yuxtaglomerulares</b> del riñón liberan <b>renina</b>, una enzima proteasa.<br><br>
+La renina convierte el <b>angiotensinógeno</b> (producido en el hígado) en <b>Angiotensina I</b> (inactiva), que a su paso por los capilares pulmonares es convertida en <b>Angiotensina II</b> (activa) por la <b>ECA</b> (enzima convertidora de angiotensina).<br><br>
+La Ang II tiene efectos múltiples: (1) <b>vasoconstricción</b> directa (receptor AT1), (2) estimula la zona glomerulosa suprarrenal para liberar <b>aldosterona</b>, (3) actúa en el hipotálamo para provocar sed y liberar ADH, (4) favorece la retención de Na⁺ y agua en el túbulo proximal. La <b>aldosterona</b> actúa en el túbulo distal y colector aumentando los canales ENaC y la bomba Na⁺/K⁺-ATPasa: retiene Na⁺ y excreta K⁺ y H⁺.`,
+enfermedades:[
+{n:"Hiperaldosteronismo primario (Conn)",desc:"Adenoma o hiperplasia suprarrenal que produce aldosterona en exceso de forma autónoma (independiente de renina). Causa de hipertensión secundaria con hipokalemia.",niveles:[{t:"↑↑ Aldosterona",tipo:"up"},{t:"↓ Renina",tipo:"dn"},{t:"↓ K⁺",tipo:"dn"}]},
+{n:"Hipertensión renovascular",desc:"Estenosis de arteria renal → hipoperfusión renal → ↑ renina → ↑ Ang II → ↑ PA. Causa tratable de hipertensión secundaria.",niveles:[{t:"↑ Renina",tipo:"up"},{t:"↑ Angiotensina II",tipo:"up"},{t:"↑ Aldosterona",tipo:"up"}]},
+{n:"Hipoaldosteronismo",desc:"Déficit de aldosterona: pérdida de Na⁺, retención de K⁺ e H⁺. Puede ser por Addison, déficit enzimático o uso de IECA/ARA-II.",niveles:[{t:"↓ Aldosterona",tipo:"dn"},{t:"↑ K⁺",tipo:"up"},{t:"↓ Na⁺",tipo:"dn"}]},
+{n:"Síndrome de Bartter",desc:"Mutación en transportadores del asa de Henle → pérdida renal de Na⁺ y Cl⁻ → activación del RAAS. Hipokalemia, alcalosis y PA normal o baja.",niveles:[{t:"↑ Renina y Aldosterona",tipo:"up"},{t:"↓ K⁺",tipo:"dn"}]},
+{n:"Insuficiencia cardíaca",desc:"La caída del gasto cardíaco activa el RAAS crónicamente → retención de Na⁺ y agua → edema y congestión. Los IECA son pilar del tratamiento.",niveles:[{t:"↑ Renina / Ang II / Aldosterona",tipo:"up"}]}
+],
+celulas:["Células yuxtaglomerulares (renina)","Hepatocitos (angiotensinógeno)","Células endoteliales pulmonares (ECA)","Células zona glomerulosa suprarrenal","Células principales túbulo distal/colector"],
+regulacion:"↓ PA, ↓ Na⁺ tubular o activación β1 → ↑ renina. Ang II retroalimenta negativamente la renina (corto plazo). ANP inhibe todo el eje. IECA bloquean ECA; ARA-II bloquean receptor AT1; espironolactona bloquea receptor de aldosterona.",
+valores:[{n:"Renina (en pie)",v:"1.9–6.0 ng/mL/h"},{n:"Aldosterona",v:"3–16 ng/dL"},{n:"Angiotensina II",v:"10–60 pg/mL"},{n:"K⁺ sérico",v:"3.5–5.0 mEq/L"}],
+siglas:[{k:"RAAS",v:"Sistema renina–angiotensina–aldosterona"},{k:"ECA",v:"Enzima convertidora de angiotensina"},{k:"Ang I / II",v:"Angiotensina I (inactiva) / II (activa)"},{k:"ANP",v:"Péptido natriurético atrial (inhibe RAAS)"},{k:"IECA",v:"Inhibidores de la ECA (ej. enalapril)"},{k:"ARA-II",v:"Antagonistas del receptor AT1 (ej. losartán)"}]},
+
+{id:9,nombre:"Insulina · Glucagón · Eje glucorregulador",short:"Eje glucémico",grupo:"Periféricos",color:"amber",funcion:"Regulación de la glucemia",
+cascada:[{label:"↑ glucemia",c:"p-green"},{label:"Insulina (β)",c:"p-amber"},{label:"↓ glucemia",c:"p-gray"},{label:"Glucagón (α)",c:"p-coral"},{label:"↑ glucemia",c:"p-gray"}],
+fisiologia:`Los <b>islotes de Langerhans</b> del páncreas endocrino contienen células α (glucagón), β (insulina) y δ (somatostatina). Su función principal es mantener la glucemia en un rango estrecho (70–100 mg/dL en ayuno).<br><br>
+La <b>insulina</b> se libera ante ↑ glucosa, aminoácidos y la incretina <b>GLP-1</b>. Actúa en hígado (↑ glucogénesis, ↑ síntesis proteica, ↓ gluconeogénesis), músculo (↑ captación de glucosa vía GLUT-4, ↑ glucogenogénesis) y tejido adiposo (↑ lipogénesis, ↓ lipólisis). Es la hormona <b>anabólica</b> por excelencia.<br><br>
+El <b>glucagón</b> se libera en ayuno e hipoglucemia. Actúa principalmente en el hígado: activa la <b>glucogenólisis</b> y la <b>gluconeogénesis</b> para elevar la glucemia. También promueve la cetogénesis en ayuno prolongado.<br><br>
+La <b>somatostatina</b> de las células δ inhibe localmente tanto insulina como glucagón, modulando la respuesta postprandial.`,
+enfermedades:[
+{n:"Diabetes mellitus tipo 1",desc:"Destrucción autoinmune de células β → déficit absoluto de insulina. Debut en jóvenes con poliuria, polidipsia, pérdida de peso y cetoacidosis diabética.",niveles:[{t:"↓↓ Insulina / Péptido C",tipo:"dn"},{t:"↑ Glucosa",tipo:"up"},{t:"↑ Glucagón relativo",tipo:"up"}]},
+{n:"Diabetes mellitus tipo 2",desc:"Resistencia periférica a la insulina + déficit secretor progresivo. Asocia obesidad, sedentarismo, síndrome metabólico. Debut insidioso.",niveles:[{t:"↑ Insulina (inicial)",tipo:"up"},{t:"↑ Glucosa",tipo:"up"},{t:"↑ HbA1c",tipo:"up"}]},
+{n:"Insulinoma",desc:"Tumor benigno de células β. Hipersecreción autónoma de insulina → hipoglucemia grave, especialmente en ayuno. Tríada de Whipple.",niveles:[{t:"↑↑ Insulina",tipo:"up"},{t:"↑ Péptido C",tipo:"up"},{t:"↓↓ Glucosa < 50 mg/dL",tipo:"dn"}]},
+{n:"Glucagonoma",desc:"Tumor de células α. Exceso de glucagón → hiperglucemia, eritema necrolítico migratorio, pérdida de peso y trombosis.",niveles:[{t:"↑↑ Glucagón > 500 pg/mL",tipo:"up"},{t:"↑ Glucosa",tipo:"up"}]},
+{n:"Síndrome metabólico",desc:"Conjunto de: obesidad abdominal, hipertrigliceridemia, HDL bajo, hipertensión y glucemia en ayuno alterada. Resistencia a la insulina como mecanismo central.",niveles:[{t:"↑ Insulina en ayuno",tipo:"up"},{t:"↑ Glucosa / TG",tipo:"up"}]}
+],
+celulas:["Células β pancreáticas (insulina)","Células α pancreáticas (glucagón)","Células δ (somatostatina)","Hepatocitos · miocitos · adipocitos (diana)"],
+regulacion:"La glucosa es el principal regulador. GLP-1 (intestino) potencia insulina de forma glucosa-dependiente. Somatostatina inhibe ambas hormonas pancreáticas. El sistema nervioso autónomo: simpático inhibe insulina y estimula glucagón; parasimpático estimula insulina.",
+valores:[{n:"Glucosa en ayuno",v:"70–100 mg/dL"},{n:"Insulina en ayuno",v:"2–20 μUI/mL"},{n:"Glucagón",v:"50–150 pg/mL"},{n:"HbA1c normal",v:"< 5.7%"}],
+siglas:[{k:"GLP-1",v:"Péptido similar al glucagón tipo 1 (incretina)"},{k:"GLUT-4",v:"Transportador de glucosa insulino-dependiente"},{k:"HbA1c",v:"Hemoglobina glucosilada"},{k:"DM1 / DM2",v:"Diabetes mellitus tipo 1 / tipo 2"},{k:"CAD",v:"Cetoacidosis diabética (complicación DM1)"}]},
+
+{id:10,nombre:"Calcio · PTH · Vitamina D",short:"Eje del calcio",grupo:"Periféricos",color:"gray",funcion:"Homeostasis del calcio y fósforo",
+cascada:[{label:"↓ Ca²⁺",c:"p-gray"},{label:"PTH (paratiroides)",c:"p-amber"},{label:"Calcitriol 1,25(OH)₂D₃",c:"p-green"},{label:"↑ Ca²⁺",c:"p-gray"}],
+fisiologia:`El calcio plasmático se mantiene en un rango muy estrecho (8.5–10.5 mg/dL) porque es esencial para la <b>contracción muscular, coagulación, transmisión nerviosa y señalización celular</b>.<br><br>
+Cuando el Ca²⁺ cae, el <b>CaSR</b> (receptor sensor de calcio) de las paratiroides deja de inhibirse y se libera <b>PTH</b>. Esta hormona actúa en tres órganos: (1) <b>Hueso</b>: activa osteoclastos → libera Ca²⁺ y PO₄³⁻; (2) <b>Riñón</b>: retiene Ca²⁺, excreta PO₄³⁻ y activa la <b>1α-hidroxilasa</b> que convierte 25(OH)D en calcitriol activo; (3) <b>Intestino</b>: indirectamente vía calcitriol → ↑ absorción de Ca²⁺ y PO₄³⁻.<br><br>
+La <b>vitamina D</b> proviene de la piel (UV → colecalciferol), se hidroxila en el hígado (25-OH) y se activa en el riñón (1,25-(OH)₂D₃ = calcitriol). El <b>FGF-23</b> (producido por el hueso) inhibe la 1α-hidroxilasa y reduce el efecto de la PTH, actuando como regulador fosfatúrico.`,
+enfermedades:[
+{n:"Hiperparatiroidismo primario",desc:"Adenoma o hiperplasia de paratiroides → exceso de PTH autónomo. Hipercalcemia, nefrolitiasis, osteoporosis, dolor óseo y síntomas neuropsiquiátricos (depresión, confusión).",niveles:[{t:"↑ PTH",tipo:"up"},{t:"↑ Ca²⁺",tipo:"up"},{t:"↓ PO₄³⁻",tipo:"dn"}]},
+{n:"Hiperparatiroidismo secundario",desc:"En insuficiencia renal crónica: riñón no activa vitamina D → ↓ Ca²⁺ → estimulación crónica de paratiroides → ↑ PTH compensadora.",niveles:[{t:"↑↑ PTH",tipo:"up"},{t:"↓ Ca²⁺",tipo:"dn"},{t:"↑ PO₄³⁻",tipo:"up"}]},
+{n:"Hipoparatiroidismo",desc:"Déficit de PTH (posquirúrgico más frecuente). Hipocalcemia → tetania, espasmos carpopedales, signo de Chvostek/Trousseau, convulsiones.",niveles:[{t:"↓ PTH",tipo:"dn"},{t:"↓ Ca²⁺",tipo:"dn"},{t:"↑ PO₄³⁻",tipo:"up"}]},
+{n:"Raquitismo / Osteomalacia",desc:"Déficit de vitamina D. En niños: raquitismo (huesos blandos, deformidades). En adultos: osteomalacia (dolor óseo, debilidad muscular proximal).",niveles:[{t:"↓ 25(OH)D",tipo:"dn"},{t:"↑ PTH reactiva",tipo:"up"},{t:"↓ Ca²⁺ / PO₄³⁻",tipo:"dn"}]},
+{n:"Pseudohipoparatiroidismo",desc:"PTH normal o elevada pero resistencia periférica al receptor (mutación Gsα). Hipocalcemia a pesar de PTH alta. Asocia fenotipo de Albright.",niveles:[{t:"↑ PTH",tipo:"up"},{t:"↓ Ca²⁺",tipo:"dn"}]}
+],
+celulas:["Células principales paratiroideas","Queratinocitos (síntesis cutánea de vit. D)","Enterocitos duodenales (receptor VDR)","Osteoblastos / osteoclastos","Células tubulares renales (1α-hidroxilasa)"],
+regulacion:"CaSR en paratiroides detecta ↑ Ca²⁺ → inhibe PTH directamente. FGF-23 (hueso) inhibe 1α-hidroxilasa renal. Calcitriol inhibe síntesis de PTH (retroalimentación negativa). El magnesio es necesario para la secreción de PTH; su deficiencia grave causa hipoparatiroidismo funcional.",
+valores:[{n:"Ca²⁺ total",v:"8.5–10.5 mg/dL"},{n:"Ca²⁺ ionizado",v:"4.5–5.6 mg/dL"},{n:"PTH intacta",v:"15–65 pg/mL"},{n:"25(OH)D",v:"30–100 ng/mL"}],
+siglas:[{k:"PTH",v:"Hormona paratiroidea"},{k:"CaSR",v:"Receptor sensor de calcio"},{k:"VDR",v:"Receptor de vitamina D"},{k:"25(OH)D",v:"Calcidiol (forma de depósito)"},{k:"1,25(OH)₂D₃",v:"Calcitriol (forma activa)"},{k:"FGF-23",v:"Factor fibroblástico 23 (fosfatúrico)"}]}
+];
+
+const GRUPOS=["Todos","Hipofisarios","Neurohipofisarios","Periféricos"];
+const GDESC={"Hipofisarios":"Regulados por el eje hipotálamo–hipófisis anterior","Neurohipofisarios":"Producidas en hipotálamo, liberadas por neurohipófisis","Periféricos":"Independientes de la hipófisis anterior"};
+const GCLS={"Hipofisarios":"g-hipo","Neurohipofisarios":"g-neuro","Periféricos":"g-peri"};
+let filtroGrupo="Todos",query="";
+const openCards=new Set();
+
+function buildFilters(){
+  document.getElementById("filters").innerHTML=GRUPOS.map(g=>`<button class="chip${filtroGrupo===g?' active':''}" onclick="setGrupo('${g}')">${g}</button>`).join("");
+}
+function setGrupo(g){filtroGrupo=g;buildFilters();render()}
+
+function render(){
+  query=document.getElementById("search").value.toLowerCase();
+  const filtered=EJES.filter(e=>{
+    const gOk=filtroGrupo==="Todos"||e.grupo===filtroGrupo;
+    const qOk=!query||[e.nombre,e.short,e.funcion,e.fisiologia,...e.enfermedades.map(x=>x.n+" "+x.desc),...e.cascada.map(x=>x.label),...(e.siglas||[]).map(s=>s.k+" "+s.v)].join(" ").toLowerCase().includes(query);
+    return gOk&&qOk;
+  });
+  const content=document.getElementById("content");
+  if(!filtered.length){content.innerHTML=`<div class="empty">Sin resultados para "${query}"</div>`;return;}
+  const porGrupo={};
+  filtered.forEach(e=>{if(!porGrupo[e.grupo])porGrupo[e.grupo]=[];porGrupo[e.grupo].push(e)});
+  const orden=["Hipofisarios","Neurohipofisarios","Periféricos"];
+  let html="";
+  orden.filter(g=>porGrupo[g]).forEach((grupo,gi)=>{
+    if(gi>0)html+=`<hr class="hr-block">`;
+    const gc=GCLS[grupo];
+    html+=`<div class="group-block">
+      <div class="group-sep ${gc}">
+        <div class="group-line"></div>
+        <div class="group-label">${grupo}</div>
+        <div class="group-line"></div>
+      </div>
+      <div class="group-desc ${gc}">${GDESC[grupo]}</div>
+      <div class="grid">${porGrupo[grupo].map(e=>cardHTML(e)).join("")}</div>
+    </div>`;
+  });
+  content.innerHTML=html;
+  openCards.forEach(id=>{const el=document.getElementById("card-"+id);if(el)el.classList.add("open")});
+}
+
+function cardHTML(e){
+  const cascade=e.cascada.map((x,i)=>`<span class="pill ${x.c||'p-gray'}">${x.label}</span>${i<e.cascada.length-1?'<span class="arr">→</span>':''}`).join("");
+  const enfs=e.enfermedades.map(d=>`<div class="enf-item">
+    <div class="enf-name">${d.n}</div>
+    <div class="enf-desc">${d.desc}</div>
+    <div class="enf-niveles">${d.niveles.map(nv=>`<span class="nivel-tag nivel-${nv.tipo}">${nv.t}</span>`).join("")}</div>
+  </div>`).join("");
+  const cells=e.celulas.map(c=>`<span class="cell-tag">${c}</span>`).join("");
+  const vals=e.valores.map(v=>`<div class="val-box"><div class="val-name">${v.n}</div><div class="val-num">${v.v}</div></div>`).join("");
+  const sigs=(e.siglas||[]).map(s=>`<div class="sigla-item"><span class="sigla-key">${s.k}</span><span class="sigla-val">${s.v}</span></div>`).join("");
+  return`<div class="card" id="card-${e.id}" onclick="toggleCard(${e.id})">
+  <div class="card-header">
+    <div class="color-bar bar-${e.color}"></div>
+    <div style="flex:1;min-width:0">
+      <div class="card-title">${e.nombre}</div>
+      <div class="card-sub">${e.short} · ${e.funcion}</div>
+    </div>
+    <div class="chevron">⌄</div>
+  </div>
+  <div class="card-body">
+    <div class="section s-cas">
+      <div class="sec-title">Cascada hormonal</div>
+      <div class="cascade">${cascade}</div>
+    </div>
+    <div class="section s-fis">
+      <div class="sec-title">Fisiología</div>
+      <div class="fisio-text">${e.fisiologia}</div>
+    </div>
+    <div class="section s-enf">
+      <div class="sec-title">Enfermedades asociadas</div>
+      <div class="enf-list">${enfs}</div>
+    </div>
+    <div class="section s-cel">
+      <div class="sec-title">Células participantes</div>
+      <div class="cells-list">${cells}</div>
+    </div>
+    <div class="section s-reg">
+      <div class="sec-title">Coordinación y regulación</div>
+      <div class="reg-text">${e.regulacion}</div>
+    </div>
+    <div class="section s-val">
+      <div class="sec-title">Valores de referencia</div>
+      <div class="vals-grid">${vals}</div>
+    </div>
+    <div class="section s-sig">
+      <div class="sec-title">Glosario de siglas</div>
+      <div class="siglas-grid">${sigs}</div>
+    </div>
+  </div>
+</div>`;
+}
+
+function toggleCard(id){
+  const el=document.getElementById("card-"+id);
+  if(!el)return;
+  if(openCards.has(id)){openCards.delete(id);el.classList.remove("open")}
+  else{openCards.add(id);el.classList.add("open")}
+}
+buildFilters();
+render();
+</script>
